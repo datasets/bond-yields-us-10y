@@ -1,4 +1,5 @@
 {
+  "upkeep": {"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/actions.yml"},
   "bytes": 15094,
   "collection": "economic-data",
   "count_of_rows": 883,
