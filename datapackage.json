@@ -78,15 +78,35 @@
       "resources": [
         "monthly"
       ],
+      "title": "US 10-year Treasury yield, monthly since 1953",
+      "specType": "vega-lite",
       "spec": {
-        "group": "Date",
-        "series": [
-          "Rate"
-        ],
-        "type": "line"
-      },
-      "specType": "simple",
-      "title": "US 10-year Treasury yield (monthly, percent per year)"
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 340,
+        "mark": {
+          "type": "line",
+          "color": "#1d4ed8",
+          "strokeWidth": 1.8
+        },
+        "encoding": {
+          "x": {
+            "field": "Date",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "Rate",
+            "type": "quantitative",
+            "axis": {
+              "title": "Yield, % a year"
+            }
+          }
+        }
+      }
     }
   ]
 }

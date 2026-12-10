@@ -31,15 +31,7 @@ bond_us = Flow(
               'name': "PDDL-1.0"
             }
         ],
-        views=[
-            {
-              "name": "graph",
-              "resources": ["monthly"],
-              "title": "US 10-year Treasury yield (monthly, percent per year)",
-              "specType": "simple",
-              "spec": {"type": "line","group": "Date","series": ["Rate"]}
-            }
-        ],
+        views=[{"name": "graph", "resources": ["monthly"], "title": "US 10-year Treasury yield, monthly since 1953", "specType": "vega-lite", "spec": {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "width": "container", "height": 340, "mark": {"type": "line", "color": "#1d4ed8", "strokeWidth": 1.8}, "encoding": {"x": {"field": "Date", "type": "temporal", "axis": {"title": None, "format": "%Y"}}, "y": {"field": "Rate", "type": "quantitative", "axis": {"title": "Yield, % a year"}}}}}],
         readme=readme(),
         collection="economic-data"
     ),
