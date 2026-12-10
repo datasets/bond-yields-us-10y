@@ -50,7 +50,7 @@ bond_us = Flow(
         format='csv',
         name='monthly'
     ),
-    set_type('Date', type='date', format='any', description='Observation month, represented as an ISO date. The day is a legacy serialization artifact, not a daily observation.'),
+    set_type('Date', type='date', format='%Y-%m', description='Observation month, stored as the first day of the month (YYYY-MM-01).'),
     set_type('Rate', type='number', description='Percent per year'),
     update_resource('monthly', **{'path':'data/monthly.csv', 'dpp:streaming': True}),
     validate(),

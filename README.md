@@ -2,7 +2,7 @@ Monthly nominal US Treasury yields at 10-year constant maturity, in percent per 
 
 ## Data
 
-`data/monthly.csv` contains `Date` and `Rate`, with history from April 1953. `Rate` is a monthly average yield in percent per year, not a bond price or investment return. `Date` identifies the observation month; the day in the stored ISO date is a legacy serialization artifact, not the date of a daily observation.
+`data/monthly.csv` contains `Date` and `Rate`, with history from April 1953. `Rate` is a monthly average yield in percent per year, not a bond price or investment return. `Date` identifies the observation month and is stored as the first day of that month (for example `1953-04-01`); it is not the date of a daily observation.
 
 ## Source and licence
 
