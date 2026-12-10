@@ -3,7 +3,7 @@
   "collection": "economic-data",
   "count_of_rows": 884,
   "description": "Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve H.15 release. History starts in April 1953.",
-  "hash": "b19d912dbc3ab6ef73f1f840d03e88df",
+  "hash": "8af3f849751fb3d50cd099aaec77a5f9",
   "licenses": [
     {
       "id": "odc-pddl",
@@ -78,35 +78,35 @@
       "resources": [
         "monthly"
       ],
-      "title": "US 10-year Treasury yield, monthly since 1953",
-      "specType": "vega-lite",
       "spec": {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "width": "container",
-        "height": 340,
-        "mark": {
-          "type": "line",
-          "color": "#1d4ed8",
-          "strokeWidth": 1.8
-        },
         "encoding": {
           "x": {
-            "field": "Date",
-            "type": "temporal",
             "axis": {
-              "title": null,
-              "format": "%Y"
-            }
+              "format": "%Y",
+              "title": null
+            },
+            "field": "Date",
+            "type": "temporal"
           },
           "y": {
-            "field": "Rate",
-            "type": "quantitative",
             "axis": {
               "title": "Yield, % a year"
-            }
+            },
+            "field": "Rate",
+            "type": "quantitative"
           }
-        }
-      }
+        },
+        "height": 340,
+        "mark": {
+          "color": "#1d4ed8",
+          "strokeWidth": 1.8,
+          "type": "line"
+        },
+        "width": "container"
+      },
+      "specType": "vega-lite",
+      "title": "US 10-year Treasury yield, monthly since 1953"
     }
   ]
 }
