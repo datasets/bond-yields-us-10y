@@ -11,28 +11,31 @@ def readme(fpath='README.md'):
 bond_us = Flow(
     add_metadata(
         name="bond-yields-us-10y",
-        title="10 year US Government Bond Yields (long-term interest rate)",
+        title="US 10-year Treasury bond yields",
+        description='Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve H.15 release. History starts in April 1953.',
+        upkeep={"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/actions.yml"},
+        status="monitored",
         version="0.2.0",
         sources=[
             {
               "name": "Federal Reserve (Release H.15)",
-              "path": "http://www.federalreserve.gov/releases/h15/data.htm",
+              "path": "https://www.federalreserve.gov/releases/h15/",
               "title": "Federal Reserve (Release H.15)"
             }
         ],
         licenses=[
             {
               "id": "odc-pddl",
-              "path": "http://opendatacommons.org/licenses/pddl/",
+              "path": "https://opendatacommons.org/licenses/pddl/1-0/",
               "title": "Open Data Commons Public Domain Dedication and License v1.0",
-              'name': "open_data_commons_public_domain_dedication_and_license_v1.0"
+              'name': "PDDL-1.0"
             }
         ],
         views=[
             {
               "name": "graph",
               "resources": ["monthly"],
-              "title": "10 year US Government Bond Yields (Monthly granuarlity)",
+              "title": "US 10-year Treasury yield (monthly, percent per year)",
               "specType": "simple",
               "spec": {"type": "line","group": "Date","series": ["Rate"]}
             }
@@ -47,7 +50,7 @@ bond_us = Flow(
         format='csv',
         name='monthly'
     ),
-    set_type('Date', type='date', format='any', descriptor='Date in ISO 8601'),
+    set_type('Date', type='date', format='any', description='Observation month, represented as an ISO date. The day is a legacy serialization artifact, not a daily observation.'),
     set_type('Rate', type='number', description='Percent per year'),
     update_resource('monthly', **{'path':'data/monthly.csv', 'dpp:streaming': True}),
     validate(),

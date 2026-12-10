@@ -6,14 +6,14 @@
   "licenses": [
     {
       "id": "odc-pddl",
-      "name": "open_data_commons_public_domain_dedication_and_license_v1.0",
-      "path": "http://opendatacommons.org/licenses/pddl/",
+      "name": "PDDL-1.0",
+      "path": "https://opendatacommons.org/licenses/pddl/1-0/",
       "title": "Open Data Commons Public Domain Dedication and License v1.0"
     }
   ],
   "name": "bond-yields-us-10y",
   "profile": "data-package",
-  "readme": "<a className=\"gh-badge\" href=\"https://datahub.io/core/bond-yields-us-10y\"><img src=\"https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25\" alt=\"badge\" /></a>\n\n10 year nominal yields on US government bonds from the Federal Reserve. The 10\nyear government bond yield is considered a standard indicator of long-term\ninterest rates.\n\n## Data\n\nData comes from the [Release H.15 from the Federal Reserve - Selected Interest\nRates Daily][fed] specifically the [10 year US Treasury (monthly,\ncsv)][fed-csv].\n\n[fed]: http://www.federalreserve.gov/releases/h15/data.htm\n[fed-csv]: http://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=0809abf197c17f1ff0b2180fe7015cc3&lastObs=&from=&to=&filetype=csv&label=include&layout=seriescolumn\n\n## Preparation\n\nYou will need Python 3.6 or greater and dataflows library to run the script\n\nTo update the data run the process script locally:\n\n```\n# Install necessary libraries\npip install -r scripts/requirements.txt\n\n# Update the data\n./scripts/process.sh\n\n# Run the script\npython scripts/bond_us_flow.py\n```\n\nNote we keep a copy of the raw data from the Federal Reserve (pre-tidying) in\n`archive`.\n\n## Automation\n\nUp-to-date (auto-updates every month) bond-yields-us-10y dataset could be found on the datahub.io: https://datahub.io/core/bond-yields-us-10y\n\n# License\n\nLicensed under the [Public Domain Dedication and License][pddl] (assuming\neither no rights or public domain license in source data).\n\n[pddl]: http://opendatacommons.org/licenses/pddl/1.0/\n",
+  "readme": "Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve. This series is a widely used measure of long-term US interest rates.\n\n## Data\n\n`data/monthly.csv` contains `Date` and `Rate`, with history from April 1953. `Rate` is a monthly average yield in percent per year, not a bond price or investment return. `Date` identifies the observation month; the day in the stored ISO date is a legacy serialization artifact, not the date of a daily observation.\n\n## Source and licence\n\nSource: [Federal Reserve Board, H.15 Selected Interest Rates](https://www.federalreserve.gov/releases/h15/), also available as [FRED series GS10](https://fred.stlouisfed.org/series/GS10). The package is dedicated by its maintainers under the [Public Domain Dedication and License](https://opendatacommons.org/licenses/pddl/1-0/). Credit the Federal Reserve Board when reusing the data.\n\n## Preparation and upkeep\n\nUpdated monthly by `.github/workflows/actions.yml`. The refresh runs the shared DataPressr data gate before committing. A copy of the source download is retained in `archive/`.\n\n```bash\npip install -r scripts/requirements.txt\n./scripts/process.sh\npython scripts/bond_us_flow.py\n```\n",
   "resources": [
     {
       "bytes": 15111,
@@ -36,10 +36,10 @@
       "schema": {
         "fields": [
           {
-            "descriptor": "Date in ISO 8601",
-            "format": "%Y-%m-%d",
+            "format": "default",
             "name": "Date",
-            "type": "date"
+            "type": "date",
+            "description": "Observation month, represented as an ISO date. The day is a legacy serialization artifact, not a daily observation."
           },
           {
             "decimalChar": ".",
@@ -59,11 +59,11 @@
   "sources": [
     {
       "name": "Federal Reserve (Release H.15)",
-      "path": "http://www.federalreserve.gov/releases/h15/data.htm",
+      "path": "https://www.federalreserve.gov/releases/h15/",
       "title": "Federal Reserve (Release H.15)"
     }
   ],
-  "title": "10 year US Government Bond Yields (long-term interest rate)",
+  "title": "US 10-year Treasury bond yields",
   "version": "0.2.0",
   "views": [
     {
@@ -79,7 +79,14 @@
         "type": "line"
       },
       "specType": "simple",
-      "title": "10 year US Government Bond Yields (Monthly granuarlity)"
+      "title": "US 10-year Treasury yield (monthly, percent per year)"
     }
-  ]
+  ],
+  "description": "Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve H.15 release. History starts in April 1953.",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/actions.yml"
+  },
+  "status": "monitored"
 }
