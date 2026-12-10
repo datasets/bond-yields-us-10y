@@ -2,7 +2,8 @@
   "bytes": 15111,
   "collection": "economic-data",
   "count_of_rows": 884,
-  "hash": "b525fe6f44dbb47d3cc28fb9da9f0f07",
+  "description": "Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve H.15 release. History starts in April 1953.",
+  "hash": "262d2fcbc51a06ae69235402d74faac1",
   "licenses": [
     {
       "id": "odc-pddl",
@@ -29,17 +30,17 @@
       "dpp:streaming": true,
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "856022965e3bdf7866faff9bdc88b21b",
+      "hash": "c7aff253efe2040d3b1a397d05c471c9",
       "name": "monthly",
       "path": "data/monthly.csv",
       "profile": "tabular-data-resource",
       "schema": {
         "fields": [
           {
-            "format": "default",
+            "description": "Observation month, represented as an ISO date. The day is a legacy serialization artifact, not a daily observation.",
+            "format": "%Y-%m-%d",
             "name": "Date",
-            "type": "date",
-            "description": "Observation month, represented as an ISO date. The day is a legacy serialization artifact, not a daily observation."
+            "type": "date"
           },
           {
             "decimalChar": ".",
@@ -63,7 +64,13 @@
       "title": "Federal Reserve (Release H.15)"
     }
   ],
+  "status": "monitored",
   "title": "US 10-year Treasury bond yields",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/actions.yml"
+  },
   "version": "0.2.0",
   "views": [
     {
@@ -81,12 +88,5 @@
       "specType": "simple",
       "title": "US 10-year Treasury yield (monthly, percent per year)"
     }
-  ],
-  "description": "Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve H.15 release. History starts in April 1953.",
-  "upkeep": {
-    "mode": "living",
-    "refresh": "monthly",
-    "workflow": ".github/workflows/actions.yml"
-  },
-  "status": "monitored"
+  ]
 }
