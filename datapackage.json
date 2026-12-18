@@ -3,7 +3,7 @@
   "collection": "economic-data",
   "count_of_rows": 884,
   "description": "Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve H.15 release. History starts in April 1953.",
-  "hash": "8af3f849751fb3d50cd099aaec77a5f9",
+  "hash": "58f9a9ea0595a664146c2f931e9e5c0c",
   "licenses": [
     {
       "id": "odc-pddl",
@@ -74,6 +74,7 @@
   "version": "0.2.0",
   "views": [
     {
+      "description": "Monthly yield, 1953 to 2026; the 1981 peak was 15%.",
       "name": "graph",
       "resources": [
         "monthly"
@@ -106,8 +107,7 @@
         "width": "container"
       },
       "specType": "vega-lite",
-      "title": "The US 10-year Treasury yield has climbed from 0.6% in 2020 to 5%",
-      "description": "Monthly yield, 1953 to 2026; the 1981 peak was 15%."
+      "title": "The US 10-year Treasury yield has climbed from 0.6% in 2020 to 5%"
     }
   ]
 }
