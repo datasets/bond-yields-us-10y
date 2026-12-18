@@ -106,8 +106,7 @@
         "width": "container"
       },
       "specType": "vega-lite",
-      "title": "The US 10-year Treasury yield has climbed from 0.6% in 2020 to 5%",
-      "description": "Monthly yield, 1953 to 2026; the 1981 peak was 15%."
+      "title": "US 10-year Treasury yield, monthly since 1953"
     }
   ]
 }
