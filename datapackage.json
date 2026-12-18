@@ -2,8 +2,8 @@
   "bytes": 15111,
   "collection": "economic-data",
   "count_of_rows": 884,
-  "description": "The US 10-year Treasury yield was 5.0% in November 2026, up from a low of 0.6% in July 2020; the 1981 peak was 15.3%. Monthly yields at 10-year constant maturity since April 1953, from the Federal Reserve's H.15 release.",
-  "hash": "58f9a9ea0595a664146c2f931e9e5c0c",
+  "description": "Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve H.15 release. History starts in April 1953.",
+  "hash": "e5d628f6b93776dd6b3a36f10d7783d6",
   "licenses": [
     {
       "id": "odc-pddl",
@@ -14,7 +14,7 @@
   ],
   "name": "bond-yields-us-10y",
   "profile": "data-package",
-  "readme": "Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve. This series is a widely used measure of long-term US interest rates.\n\n## Data\n\n`data/monthly.csv` contains `Date` and `Rate`, with history from April 1953. `Rate` is a monthly average yield in percent per year, not a bond price or investment return. `Date` identifies the observation month and is stored as the first day of that month (for example `1953-04-01`); it is not the date of a daily observation.\n\n## Source and licence\n\nSource: [Federal Reserve Board, H.15 Selected Interest Rates](https://www.federalreserve.gov/releases/h15/), also available as [FRED series GS10](https://fred.stlouisfed.org/series/GS10). The package is dedicated by its maintainers under the [Public Domain Dedication and License](https://opendatacommons.org/licenses/pddl/1-0/). Credit the Federal Reserve Board when reusing the data.\n\n## Preparation and upkeep\n\nUpdated monthly by `.github/workflows/actions.yml`. The refresh runs the shared DataPressr data gate before committing. A copy of the source download is retained in `archive/`.\n\n```bash\npip install -r scripts/requirements.txt\n./scripts/process.sh\npython scripts/bond_us_flow.py\n```\n",
+  "readme": "The US 10-year Treasury yield was 5.0% in November 2026, up from a low of 0.6% in July 2020; the 1981 peak was 15.3%. Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve. This series is a widely used measure of long-term US interest rates.\n\n## Data\n\n`data/monthly.csv` contains `Date` and `Rate`, with history from April 1953. `Rate` is a monthly average yield in percent per year, not a bond price or investment return. `Date` identifies the observation month and is stored as the first day of that month (for example `1953-04-01`); it is not the date of a daily observation.\n\n## Source and licence\n\nSource: [Federal Reserve Board, H.15 Selected Interest Rates](https://www.federalreserve.gov/releases/h15/), also available as [FRED series GS10](https://fred.stlouisfed.org/series/GS10). The package is dedicated by its maintainers under the [Public Domain Dedication and License](https://opendatacommons.org/licenses/pddl/1-0/). Credit the Federal Reserve Board when reusing the data.\n\n## Preparation and upkeep\n\nUpdated monthly by `.github/workflows/actions.yml`. The refresh runs the shared DataPressr data gate before committing. A copy of the source download is retained in `archive/`.\n\n```bash\npip install -r scripts/requirements.txt\n./scripts/process.sh\npython scripts/bond_us_flow.py\n```\n",
   "resources": [
     {
       "bytes": 15111,
@@ -100,7 +100,7 @@
         },
         "height": 340,
         "mark": {
-          "color": "#111827",
+          "color": "#1d4ed8",
           "strokeWidth": 1.8,
           "type": "line"
         },
