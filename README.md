@@ -2,7 +2,7 @@ The US 10-year Treasury yield was 5.0% in November 2026, up from a low of 0.6% i
 
 ## Stories from this data
 
-- [Will we ever see a 3% mortgage again?](https://datahub.io/blog/the-1600-mortgage): Millions of Americans are still paying one off.
+- [Will we ever see a 3% mortgage again?](https://datahub.io/blog/the-1600-mortgage): Millions of Americans are still paying one off. Here is what it took to get rates that low, what it would take to do it again, and where the last ones are hiding.
 
 ## Data
 
