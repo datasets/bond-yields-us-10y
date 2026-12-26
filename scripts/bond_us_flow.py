@@ -1,6 +1,31 @@
+import io
 import os
+import xml.etree.ElementTree as ET
+import zipfile
 
-from dataflows import Flow, validate, load, set_type, update_resource, add_metadata, dump_to_path
+import requests
+from dataflows import Flow, validate, set_type, update_resource, add_metadata, dump_to_path
+
+
+URL = "https://www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip"
+HEADERS = {"User-Agent": "DataHub (+https://datahub.io)"}
+
+
+def fed_series(name):
+    """One H.15 series as [(YYYY-MM, value)], from the XML zip on the Fed's release page.
+    (The Fed retires the old Data Download Program links on 31 March 2027.)"""
+    response = requests.get(URL, headers=HEADERS, timeout=120)
+    response.raise_for_status()
+    z = zipfile.ZipFile(io.BytesIO(response.content))
+    rows = []
+    for _, e in ET.iterparse(z.open("H15_data.xml")):
+        if e.tag.endswith("}Series"):
+            if e.get("SERIES_NAME") == name:
+                rows = [(o.get("TIME_PERIOD")[:7], "ND" if o.get("OBS_STATUS") == "ND" else o.get("OBS_VALUE")) for o in e if o.tag.endswith("}Obs")]
+            e.clear()
+    if not rows:
+        raise ValueError(f"series {name} not in the Fed's file")
+    return rows
 
 
 def readme(fpath='README.md'):
@@ -35,13 +60,8 @@ bond_us = Flow(
         readme=readme(),
         collection="economic-data"
     ),
-    load(
-        load_source='http://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=0809abf197c17f1ff0b2180fe7015cc3&lastObs=&from=&to=&filetype=csv&label=include&layout=seriescolumn',
-        skip_rows=[i+1 for i in range(6)],
-        headers=['Date', 'Rate'],
-        format='csv',
-        name='monthly'
-    ),
+    ({'Date': d, 'Rate': v} for d, v in fed_series('RIFLGFCY10_N.M')),
+    update_resource(-1, name='monthly'),
     set_type('Date', type='date', format='%Y-%m', description='Observation month, stored as the first day of the month (YYYY-MM-01).'),
     set_type('Rate', type='number', description='Percent per year'),
     update_resource('monthly', **{'path':'data/monthly.csv', 'dpp:streaming': True}),
