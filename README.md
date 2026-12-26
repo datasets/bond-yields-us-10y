@@ -1,5 +1,9 @@
 The US 10-year Treasury yield was 5.0% in November 2026, up from a low of 0.6% in July 2020; the 1981 peak was 15.3%. Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve. This series is a widely used measure of long-term US interest rates.
 
+## Stories from this data
+
+- [Will we ever see a 3% mortgage again?](https://datahub.io/blog/the-1600-mortgage): Millions of Americans are still paying one off.
+
 ## Data
 
 `data/monthly.csv` contains `Date` and `Rate`, with history from April 1953. `Rate` is a monthly average yield in percent per year, not a bond price or investment return. `Date` identifies the observation month and is stored as the first day of that month (for example `1953-04-01`); it is not the date of a daily observation.
