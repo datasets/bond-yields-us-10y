@@ -1,4 +1,4 @@
-The US 10-year Treasury yield was 5.0% in November 2026, up from a low of 0.6% in July 2020; the 1981 peak was 15.3%. Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve. This series is a widely used measure of long-term US interest rates.
+In 1981 the US government paid 15.3% a year to borrow for ten years; in 2020 it paid 0.6%. By November 2026 it was 5.0%. Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve. This series is a widely used measure of long-term US interest rates.
 
 ## Stories from this data
 

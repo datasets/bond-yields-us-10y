@@ -2,7 +2,7 @@
   "bytes": 15111,
   "collection": "economic-data",
   "count_of_rows": 884,
-  "description": "Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve H.15 release. History starts in April 1953.",
+  "description": "In 1981 the US government paid 15.3% a year to borrow for ten years; in 2020 it paid 0.6%. Monthly 10-year Treasury yields since April 1953, in percent per year, from the Federal Reserve.",
   "hash": "265118283bcb2ad937f7b25c5a584b67",
   "licenses": [
     {

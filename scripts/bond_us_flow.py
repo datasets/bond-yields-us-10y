@@ -37,7 +37,7 @@ bond_us = Flow(
     add_metadata(
         name="bond-yields-us-10y",
         title="US 10-year Treasury bond yields",
-        description='Monthly nominal US Treasury yields at 10-year constant maturity, in percent per year, from the Federal Reserve H.15 release. History starts in April 1953.',
+        description='In 1981 the US government paid 15.3% a year to borrow for ten years; in 2020 it paid 0.6%. Monthly 10-year Treasury yields since April 1953, in percent per year, from the Federal Reserve.',
         upkeep={"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/actions.yml"},
         status="monitored",
         version="0.2.0",
